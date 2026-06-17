@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}TiendaApp{% endblock %}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; color: #333; }
+        header { background: #1a237e; color: white; padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { font-size: 1.5rem; }
+        nav a { color: #ffd600; text-decoration: none; margin-left: 20px; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        footer { background: #1a237e; color: #aaa; text-align: center; padding: 14px; margin-top: 50px; font-size: 0.85rem; }
+        .alert { background: #fff9c4; border-left: 4px solid #ffd600; padding: 12px 18px; margin-bottom: 20px; border-radius: 4px; }
+    </style>
+    {% block estilos_extra %}{% endblock %}
+</head>
+<body>
+    <header>
+        <h1>TiendaApp</h1>
+        <nav>
+            <a href="{% url 'catalogo:home' %}">Inicio</a>
+            <a href="{% url 'catalogo:catalogo' %}">Catálogo</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        {% block contenido %}{% endblock %}
+    </div>
+
+    <footer>
+        <p>© 2026 TiendaApp — Desarrollo de Aplicaciones Web IS093A — UNCP</p>
+    </footer>
+</body>
+</html>

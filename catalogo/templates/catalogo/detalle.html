@@ -1,0 +1,36 @@
+{% extends 'catalogo/base.html' %}
+
+{% block titulo %}{{ producto.nombre|title }} — TiendaApp{% endblock %}
+
+{% block estilos_extra %}
+<style>
+    .detalle-card { background: white; border-radius: 8px; padding: 36px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); max-width: 600px; }
+    .detalle-card h2 { color: #1a237e; font-size: 1.8rem; margin-bottom: 18px; }
+    .detalle-card .precio { font-size: 2rem; color: #2e7d32; font-weight: bold; margin: 12px 0; }
+    .detalle-card p { color: #555; line-height: 1.6; margin-bottom: 10px; }
+    .meta { margin-top: 20px; font-size: 0.85rem; color: #999; }
+    .back { display: inline-block; margin-bottom: 20px; color: #1a237e; text-decoration: none; font-weight: bold; }
+    .back:hover { text-decoration: underline; }
+</style>
+{% endblock %}
+
+{% block contenido %}
+<a href="{% url 'catalogo:catalogo' %}" class="back">← Volver al catálogo</a>
+
+<div class="detalle-card">
+    <h2>{{ producto.nombre|title }}</h2>
+    <div class="precio">S/ {{ producto.precio }}</div>
+    <p><strong>Descripción:</strong> {{ producto.descripcion|default:"Sin descripción." }}</p>
+    <p><strong>Stock disponible:</strong> {{ producto.stock }} unidades</p>
+    <p><strong>Estado:</strong>
+        {% if producto.disponible %}
+            Disponible
+        {% else %}
+            No disponible
+        {% endif %}
+    </p>
+    <div class="meta">
+        Registrado el {{ producto.fecha_creacion|date:"d \d\e F \d\e Y" }}
+    </div>
+</div>
+{% endblock %}

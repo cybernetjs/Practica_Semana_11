@@ -1,0 +1,63 @@
+{% extends 'catalogo/base.html' %}
+
+{% block titulo %}{{ titulo_pagina }} — TiendaApp{% endblock %}
+
+{% block estilos_extra %}
+<style>
+    .page-header { margin-bottom: 24px; }
+    .page-header h2 { font-size: 1.8rem; color: #1a237e; }
+    .page-header p { color: #666; margin-top: 4px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
+    .card { background: white; border-radius: 8px; padding: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: transform 0.2s; }
+    .card:hover { transform: translateY(-3px); }
+    .card h3 { font-size: 1.1rem; color: #1a237e; margin-bottom: 8px; }
+    .card .descripcion { color: #666; font-size: 0.9rem; margin-bottom: 14px; min-height: 40px; }
+    .card .precio { font-size: 1.4rem; font-weight: bold; color: #2e7d32; margin-bottom: 6px; }
+    .card .stock { font-size: 0.82rem; color: #888; margin-bottom: 14px; }
+    .card .fecha { font-size: 0.78rem; color: #bbb; margin-bottom: 14px; }
+    .badge-ok { background: #e8f5e9; color: #2e7d32; padding: 3px 10px; border-radius: 12px; font-size: 0.78rem; }
+    .badge-no { background: #ffebee; color: #c62828; padding: 3px 10px; border-radius: 12px; font-size: 0.78rem; }
+    .btn-ver { display: inline-block; background: #1a237e; color: white; padding: 8px 18px; border-radius: 5px; text-decoration: none; font-size: 0.9rem; }
+    .btn-ver:hover { background: #283593; }
+    .empty { text-align: center; padding: 60px; color: #aaa; }
+    .total-badge { display: inline-block; background: #ffd600; color: #1a237e; padding: 4px 14px; border-radius: 12px; font-weight: bold; font-size: 0.9rem; margin-left: 10px; }
+</style>
+{% endblock %}
+
+{% block contenido %}
+<div class="page-header">
+    <h2>{{ titulo_pagina }} <span class="total-badge">{{ total }} productos</span></h2>
+    <p>Todos los productos disponibles en nuestra tienda</p>
+</div>
+
+{% if productos %}
+    <div class="grid">
+        {% for producto in productos %}
+        <div class="card">
+            <h3>{{ producto.nombre|title }}</h3>
+            <p class="descripcion">
+                {% if producto.descripcion %}
+                    {{ producto.descripcion|truncatechars:80 }}
+                {% else %}
+                    Sin descripción disponible.
+                {% endif %}
+            </p>
+            <div class="precio">S/ {{ producto.precio }}</div>
+            <div class="stock">Stock: {{ producto.stock }} unidades</div>
+            <div class="fecha">Registrado: {{ producto.fecha_creacion|date:"d/m/Y" }}</div>
+            {% if producto.disponible %}
+                <span class="badge-ok">Disponible</span>
+            {% else %}
+                <span class="badge-no">No disponible</span>
+            {% endif %}
+            <br><br>
+            <a href="{% url 'catalogo:detalle' producto.pk %}" class="btn-ver">Ver detalle</a>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty">
+        <p>No hay productos disponibles en este momento.</p>
+    </div>
+{% endif %}
+{% endblock %}
